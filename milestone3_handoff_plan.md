@@ -1,5 +1,11 @@
 # Eniola's Milestone 3 handoff and work plan
 
+## December 8 delivery update
+
+The [findings memo](milestone3_findings_memo.md), [slides](presentation/swytch_final_presentation.pptx), [presenter scripts and simplified guides](presentation/presenter_guide.md), and [reproduction report](reproducibility_report.md) now accompany this historical plan. Task 20 preparatory work remains local and excluded from pushes and merges at Eniola's request. Feature-level conclusions and the full November milestone await Staneisha's reviewed deliverables. The release runner covers the included raw snapshots through Task 19.
+
+## Historical plan
+
 Checked November 30, 2026. This is a plan and handoff record, not the completed memo or presentation.
 
 ## Scope and branch

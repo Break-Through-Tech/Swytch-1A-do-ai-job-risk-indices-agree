@@ -41,6 +41,8 @@ Source references and attribution are in [the project overview](Challenge-Projec
 
 ## Reproduce the analysis
 
+For the complete ordered run through Task 19, use `python notebooks/reproduce.py`. Install `requirements-lock.txt` for the verified environment. The runner includes `cleaning_crosswalk.ipynb` before Task 4, a prerequisite omitted from the earlier sequence below. See [the final verification report](reproducibility_report.md).
+
 The repository already includes processed inputs. Work in a fresh clone when rebuilding: analysis notebooks and scripts overwrite their derived CSV, report, and figure outputs.
 
 | Order | Notebook or script | Main purpose |
