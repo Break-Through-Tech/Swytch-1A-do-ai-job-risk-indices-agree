@@ -5,3 +5,6 @@ Milestone #1 Task Planning (September).docx
 
 # Python bytecode
 __pycache__/
+
+# macOS metadata
+.DS_Store

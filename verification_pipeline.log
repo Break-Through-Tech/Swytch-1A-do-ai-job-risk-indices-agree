@@ -1,0 +1,111 @@
+RUN cleaning_crosswalk.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+PASS cleaning_crosswalk.ipynb
+RUN task2.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+PASS task2.ipynb
+RUN task4.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+PASS task4.ipynb
+RUN task5_onet_prep.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+PASS task5_onet_prep.ipynb
+RUN task6_1.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+PASS task6_1.ipynb
+RUN task6_5.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+PASS task6_5.ipynb
+RUN task7.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+PASS task7.ipynb
+RUN task8_eda_ranks.py
+Wrote rankings for 798 occupations and task8_report.md
+PASS task8_eda_ranks.py
+RUN task9.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+PASS task9.ipynb
+RUN task10.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+PASS task10.ipynb
+RUN task11.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+PASS task11.ipynb
+RUN task12.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+PASS task12.ipynb
+RUN task13_consensus_tiers.py
+| Low | 40 | 38 |
+| Medium | 315 | 320 |
+| High | 244 | 241 |
+| Very High | 64 | 64 |
+Stable: 590; changed: 73; insufficient coverage: 135
+All validation checks passed; wrote CSV, methods note, and SVG chart.
+PASS task13_consensus_tiers.py
+RUN task14_agreement_confidence.py
+| Low | 40 | 38 |
+| Medium | 315 | 320 |
+| High | 244 | 241 |
+| Very High | 64 | 64 |
+Stable: 590; changed: 73; insufficient coverage: 135
+All validation checks passed; wrote CSV, methods note, and SVG chart.
+
+Task 14 results:
+| gpt4 | P75 | 0.646870 | 502 | 161 | 0 |
+| gpt4 | P80 | 0.686275 | 536 | 127 | 34 |
+| human | P75 | 0.646870 | 492 | 171 | 0 |
+| human | P80 | 0.686275 | 529 | 134 | 37 |
+Task 14 checks passed; wrote enriched CSV, cross-tabs, sensitivity table, and validation note.
+PASS task14_agreement_confidence.py
+RUN task15.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+PASS task15.ipynb
+RUN task16.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+PASS task16.ipynb
+RUN task16_divergence_target.py
+Exported 663 occupations with two divergence targets: /private/tmp/swytch-raw-verification/data/datasets/processed/divergence_targets.csv
+PASS task16_divergence_target.py
+RUN task17_grouped_onet_features.py
+Exported 663 occupations, 40 features, 184 mappings.
+Coverage: 650 complete; 13 with Job Zone only. Task 16 one-to-one join passed.
+Features by domain: {'ability': 8, 'skill': 7, 'activity': 6, 'context': 18, 'job_zone': 1}
+PASS task17_grouped_onet_features.py
+RUN task18_modeling_baseline.py
+target       sample         model  n_train  n_test  test_r2  test_rmse  cv_r2_mean  cv_r2_sd  ridge_alpha
+  gpt4      all_663 mean_baseline      530     133   -0.000      0.213      -0.011     0.015          NaN
+  gpt4      all_663           ols      530     133    0.152      0.196       0.303     0.035          NaN
+  gpt4      all_663         ridge      530     133    0.195      0.191       0.305     0.042       17.783
+ human      all_663 mean_baseline      530     133   -0.001      0.215      -0.009     0.008          NaN
+ human      all_663           ols      530     133    0.178      0.195       0.279     0.052          NaN
+ human      all_663         ridge      530     133    0.208      0.191       0.291     0.057       17.783
+  gpt4 complete_650 mean_baseline      518     132   -0.000      0.214      -0.011     0.014          NaN
+  gpt4 complete_650           ols      518     132    0.152      0.197       0.271     0.137          NaN
+  gpt4 complete_650         ridge      518     132    0.195      0.192       0.281     0.116       17.783
+ human complete_650 mean_baseline      518     132   -0.002      0.216      -0.005     0.006          NaN
+ human complete_650           ols      518     132    0.178      0.195       0.260     0.133          NaN
+ human complete_650         ridge      518     132    0.215      0.191       0.271     0.105       31.623
+PASS task18_modeling_baseline.py
+RUN task19_random_forest.py
+gpt4 all_663: test R² 0.360, CV R² 0.542, {'target': 'gpt4', 'sample': 'all_663', 'n_estimators': 300, 'random_state': 42, 'max_features': 0.5, 'min_samples_leaf': 1, 'params_at_grid_edge': 'min_samples_leaf'}
+human all_663: test R² 0.364, CV R² 0.526, {'target': 'human', 'sample': 'all_663', 'n_estimators': 300, 'random_state': 42, 'max_features': 0.5, 'min_samples_leaf': 1, 'params_at_grid_edge': 'min_samples_leaf'}
+gpt4 complete_650: test R² 0.370, CV R² 0.513, {'target': 'gpt4', 'sample': 'complete_650', 'n_estimators': 300, 'random_state': 42, 'max_features': 'sqrt', 'min_samples_leaf': 1, 'params_at_grid_edge': 'max_features;min_samples_leaf'}
+human complete_650: test R² 0.375, CV R² 0.506, {'target': 'human', 'sample': 'complete_650', 'n_estimators': 300, 'random_state': 42, 'max_features': 0.33, 'min_samples_leaf': 1, 'params_at_grid_edge': 'min_samples_leaf'}
+target       sample         model  n_train  n_test  test_r2  test_rmse  cv_r2_mean  cv_r2_sd
+  gpt4      all_663 mean_baseline      530     133   -0.000      0.213      -0.011     0.015
+  gpt4      all_663           ols      530     133    0.152      0.196       0.303     0.035
+  gpt4      all_663         ridge      530     133    0.195      0.191       0.305     0.042
+  gpt4      all_663 random_forest      530     133    0.360      0.171       0.542     0.097
+ human      all_663 mean_baseline      530     133   -0.001      0.215      -0.009     0.008
+ human      all_663           ols      530     133    0.178      0.195       0.279     0.052
+ human      all_663         ridge      530     133    0.208      0.191       0.291     0.057
+ human      all_663 random_forest      530     133    0.364      0.171       0.526     0.110
+  gpt4 complete_650 mean_baseline      518     132   -0.000      0.214      -0.011     0.014
+  gpt4 complete_650           ols      518     132    0.152      0.197       0.271     0.137
+  gpt4 complete_650         ridge      518     132    0.195      0.192       0.281     0.116
+  gpt4 complete_650 random_forest      518     132    0.370      0.170       0.513     0.089
+ human complete_650 mean_baseline      518     132   -0.002      0.216      -0.005     0.006
+ human complete_650           ols      518     132    0.178      0.195       0.260     0.133
+ human complete_650         ridge      518     132    0.215      0.191       0.271     0.105
+ human complete_650 random_forest      518     132    0.375      0.170       0.506     0.082
+PASS task19_random_forest.py
