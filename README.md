@@ -60,7 +60,8 @@ sample = pd.read_csv(
 )
 assert len(sample) == 663 and sample.soc2018.is_unique
 columns = ["soc2018", "title", "rank_aioe", "rank_fo", "rank_elo_dv"]
-print(sample.loc[sample.soc2018.isin(["19-3033", "43-4041"]), columns])
+selected = sample.loc[sample.soc2018.isin(["19-3033", "43-4041"]), columns]
+print(selected.to_string(index=False))
 ```
 
 This returns Clinical and Counseling Psychologists and Credit Authorizers, Checkers, and Clerks. The `rank_*` fields range from 0 to 1. Psychologists have a large AIOE/Frey–Osborne rank gap, while the credit-clerk rankings are much closer. The annotated [Task 15 walkthrough](notebooks/task15.ipynb) expands this example to six occupations.
