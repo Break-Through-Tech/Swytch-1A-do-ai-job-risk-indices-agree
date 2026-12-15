@@ -1,0 +1,13 @@
+sample,target,seed,test_r2
+all_663,gpt4,42,0.35965589
+all_663,gpt4,7,0.34677568
+all_663,gpt4,2026,0.34007645
+all_663,human,42,0.36431618
+all_663,human,7,0.36113664
+all_663,human,2026,0.35641889
+complete_650,gpt4,42,0.36990059
+complete_650,gpt4,7,0.38148586
+complete_650,gpt4,2026,0.37832129
+complete_650,human,42,0.37526006
+complete_650,human,7,0.36678697
+complete_650,human,2026,0.37120338
