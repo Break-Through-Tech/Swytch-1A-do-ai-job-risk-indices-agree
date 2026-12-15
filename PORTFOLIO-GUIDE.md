@@ -41,7 +41,7 @@ Source references and attribution are in [the project overview](Challenge-Projec
 
 ## Reproduce the analysis
 
-For the complete ordered run through Task 19, use `python notebooks/reproduce.py`. Install `requirements-lock.txt` for the verified environment. The runner includes `cleaning_crosswalk.ipynb` before Task 4, a prerequisite omitted from the earlier sequence below. See [the final verification report](reproducibility_report.md).
+For the complete ordered run through Task 20, use `python notebooks/reproduce.py`. Install `requirements-lock.txt` for the verified environment. The runner includes `cleaning_crosswalk.ipynb` before Task 4, a prerequisite omitted from the earlier sequence below. See [the verification report](reproducibility_report.md).
 
 The repository already includes processed inputs. Work in a fresh clone when rebuilding: analysis notebooks and scripts overwrite their derived CSV, report, and figure outputs.
 
@@ -89,7 +89,7 @@ Run each at its appropriate position in the table. Task 14 imports Task 13 and r
 - [Baseline methods and results](data/datasets/processed/task18_modeling_baseline.md): shared 530/133 split, preprocessing, regression results, and missing-feature sensitivity.
 - [Random Forest comparison](data/datasets/processed/task19_random_forest.md): training-only tuning, nested CV, held-out results, and limitations.
 
-The K-Means notebook fits two through five clusters to standardized rank features and compares silhouette scores. This is an exploratory, unsupervised analysis, not a held-out prediction of job loss. Tasks 18–19 fit supervised models of index disagreement, using the same saved split for GPT-4 and human targets. Forest held-out R² is approximately 0.36 for both targets, versus 0.20–0.21 for ridge. These are regression results, not classification accuracy or job-loss predictions. Task 20 permutation importance and seed-stability validation are still outstanding.
+The K-Means notebook fits two through five clusters to standardized rank features and compares silhouette scores. This is an exploratory, unsupervised analysis, not a held-out prediction of job loss. Tasks 18–19 fit supervised models of index disagreement, using the same saved split for GPT-4 and human targets. Forest held-out R² is approximately 0.36 for both targets, versus 0.20–0.21 for ridge. These are regression results, not classification accuracy or job-loss predictions. [Task 20](data/datasets/processed/task20_validation.md) checks held-out permutation importance across seeds and labels on the saved split.
 
 The milestone reports are dated snapshots. For example, a snapshot that says confidence flags or clustering were deferred does not replace the later Task 14 and Task 16 artifacts. Check the corresponding script, notebook, and validation note for current status.
 
@@ -125,7 +125,7 @@ Tests ran in a separate local copy. Historical exploration notebooks outside the
 
 Elizabeth's `task19` commit `12b5c2b` contains both modeling tasks. Merge checks rebuilt the saved modeling table exactly, reproduced all 12 baseline result rows and all four forest held-out R²/RMSE pairs within CSV rounding, rendered the prediction chart, and confirmed that the corrected report matches its generator. Checks used Python 3.12 and the package versions listed above; generated check outputs were kept outside the repository. The review correction qualifies claims about statistical significance and the CV/test gap; it does not change training, tuning, splits, or numeric results.
 
-These merge checks did not rerun the full forest nested-CV searches or the raw-data pipeline. Task 20 importance and seed-stability validation remain outstanding.
+These November 30 merge checks did not rerun the full forest nested-CV searches or the raw-data pipeline. Later verification is recorded in the [reproducibility report](reproducibility_report.md).
 
 ## Troubleshooting and next steps
 
@@ -133,6 +133,6 @@ These merge checks did not rerun the full forest nested-CV searches or the raw-d
 - **Missing package:** install dependencies in the same environment used by the notebook kernel.
 - **Wrong paths:** open the notebook in `notebooks/` and retain the directory structure.
 - **Missing or incomplete occupation features:** consult the coverage reports before modeling; document exclusion or imputation decisions explicitly.
-- **Remaining model validation (Task 20):** compute held-out permutation importance and assess seed/label stability before making claims about influential occupational features. Preserve the saved split and keep the held-out set out of tuning.
+- **Task 20 validation:** inspect the [importance results and limitations](data/datasets/processed/task20_validation.md). Preserve the saved split and keep the held-out set out of tuning. Further split stability and teammate interpretation review remain open.
 
 Occupation-level exposure, automation potential, consensus tiers, and disagreement flags have different meanings. None is a direct forecast of an individual's employment outcome.

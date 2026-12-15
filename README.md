@@ -12,7 +12,7 @@ A Fall 2026 Break Through Tech AI Studio project comparing occupational AI expos
 - Compared the same **663 occupations** across both Eloundou label sources. AIOE–Eloundou beta Spearman correlation is **0.863 for GPT-4** and **0.867 for human ratings**.
 - Built consensus tiers and disagreement flags. Switching label source changes **73 occupations' tiers**, about **11%** of the comparison sample.
 - Evaluated mean, OLS, ridge and Random Forest models on a saved **530/133 train/test split**. Forest test R² is **0.360/0.364**, with RMSE of approximately **17 percentile-rank points**.
-- Reproduced the included source-snapshot pipeline through Tasks 18–19, including full forest tuning and nested cross-validation. Required Task 20 validation remains pending review.
+- Reproduced the included source-snapshot pipeline through Tasks 18–19, including full forest tuning and nested cross-validation. Task 20 checks held-out permutation importance across three seeds and both label sources on the saved split.
 
 ## Team
 
@@ -21,7 +21,7 @@ A Fall 2026 Break Through Tech AI Studio project comparing occupational AI expos
 | Eniola Akinpelumi | [@eni-akin](https://github.com/eni-akin) | Eloundou rollup, merged-data and coverage audits, fixed comparison sample, correlations, occupation case studies and clustering, integration, findings memo, presentation and reproduction checks. |
 | Samarth Mathur | [@samarthmathur04](https://github.com/samarthmathur04) | O*NET preparation, EDA and ranks, consensus tiers and disagreement flags, divergence targets and grouped occupational features. |
 | Elizabeth Gorman | [@elizabethg16](https://github.com/elizabethg16) | Calibration work, modeling table and shared split, regression baselines, forest tuning, evaluation and model comparisons. |
-| Staneisha Chambers | [@EECEschambers](https://github.com/EECEschambers) | SOC crosswalk application to AIOE and Frey–Osborne. Owns the pending Task 20 feature-importance and stability work. |
+| Staneisha Chambers | [@EECEschambers](https://github.com/EECEschambers) | SOC crosswalk application to AIOE and Frey–Osborne. Task 20 interpretation awaits her review. |
 
 Thank you to **Julie Young**, our swytch Challenge Advisor, for the challenge materials and presentation template, and to Break Through Tech and our coach/TA for their support. Contributions can be inspected in the [pull-request history](https://github.com/Break-Through-Tech/Swytch-1A-do-ai-job-risk-indices-agree/pulls?q=is%3Apr+is%3Aclosed).
 
@@ -74,9 +74,9 @@ The pipeline overwrites derived CSVs, figures and reports in its checkout. Use a
 python notebooks/reproduce.py
 ```
 
-The runner executes clean notebook kernels in the invoking environment. It runs crosswalk cleaning before Task 4, then source rollups, O*NET preparation, merging, sample/rank construction, agreement analysis, tiers, flags, clustering, features and Tasks 18–19 models. The forest step includes all tuning searches and nested cross-validation and can take substantial time.
+The runner executes clean notebook kernels in the invoking environment. It runs crosswalk cleaning before Task 4, then source rollups, O*NET preparation, merging, sample/rank construction, agreement analysis, tiers, flags, clustering, features, Tasks 18–19 models and Task 20 validation. The forest step includes all tuning searches and nested cross-validation and can take substantial time.
 
-A successful run prints `PASS` for each stage and finishes at `PASS task19_random_forest.py`. Inspect `data/datasets/processed/task19_model_comparison.csv` for evaluation results. The [execution log](verification_pipeline.log) and [reproducibility report](reproducibility_report.md) document a complete rebuild after removing derived data and figures in an isolated copy. That run used the bundled historical downloads. Fresh publisher retrieval is a separate version/provenance check.
+A successful run prints `PASS` for each stage and finishes at `PASS task20_validation.py`. Inspect `data/datasets/processed/task19_model_comparison.csv` for evaluation results and [Task 20 validation](data/datasets/processed/task20_validation.md) for feature importance. The [execution log](verification_pipeline.log) and [reproducibility report](reproducibility_report.md) document the earlier complete rebuild through Task 19; Task 20 was verified separately. That run used the bundled historical downloads. Fresh publisher retrieval is a separate version/provenance check.
 
 ### Repository organization
 
@@ -181,13 +181,13 @@ The forest explains about **36% of held-out variation** in disagreement and redu
 
 **What remains difficult.** Averages can hide opposing index rankings. Psychologists rank at the 98.87th percentile on AIOE and 3.54th on Frey–Osborne, despite a High consensus tier. Different constructs and source vintages help explain why one summary can be incomplete. Missing feature coverage required training-based imputation, and model error remains substantial.
 
-**What the evidence cannot explain yet.** Training CV exceeds test performance. Forest training-CV R² is 0.542 ± 0.097 for GPT-4 and 0.526 ± 0.110 for human labels. These SDs describe variation across outer folds. They are neither confidence intervals nor a significance test, and the gap does not identify sampling variation or overfitting as its cause. AIOE shares O*NET inputs with our predictors, and correlated features can share importance. Task 20 validation is needed before naming stable predictive features.
+**What the evidence cannot explain yet.** Training CV exceeds test performance. Forest training-CV R² is 0.542 ± 0.097 for GPT-4 and 0.526 ± 0.110 for human labels. These SDs describe variation across outer folds. They are neither confidence intervals nor a significance test, and the gap does not identify sampling variation or overfitting as its cause. AIOE shares O*NET inputs with our predictors, and correlated features can share importance. [Task 20](data/datasets/processed/task20_validation.md) identifies ability_verbal as the leading feature on the full sample across tested seeds and labels, but does not establish stability across alternative splits or causation.
 
 Our main lesson is to reconcile the occupation codes first, preserve missingness and uncertainty, and inspect component rankings before interpreting a consensus score. [Occupation cases](occupation_case_studies.md), [model interpretation limits](data/datasets/processed/task19_random_forest.md).
 
 ## Next steps
 
-1. Review and publish Staneisha's held-out permutation importance and seed/label-stability checks. Task 20 code and results remain outside this release at Eniola's request.
+1. Obtain Staneisha's review of the published Task 20 interpretation and test stability across alternative splits.
 2. Test whether career advisers understand a display containing the score's source, component ranks, coverage and disagreement flag.
 3. Assess generalization across alternative splits or related-occupation groups, correlated-feature sensitivity and source vintages before expanding model claims.
 4. Consider the optional employment-projections comparison after checking the BLS input version. Optional Task 21 remains deferred and contributes no current validated finding.
@@ -199,7 +199,7 @@ Our main lesson is to reconcile the occupation codes first, preserve missingness
 - [Reproducibility report](reproducibility_report.md), [execution log](verification_pipeline.log) and [run guide](PORTFOLIO-GUIDE.md) document inputs, commands, checks and limitations.
 - [Source dictionary](data/DATA-DICTIONARY.md), [coverage report](coverage_report.md), [feature dictionary](data/datasets/processed/onet_grouping_dictionary.csv) and [methods notes](data/datasets/processed/) provide the evidence behind the summaries.
 
-The public release contains the analyzed results through Task 19. Feature-level conclusions and completion of the entire November validation milestone remain pending Task 20. Existing local preparatory work is excluded from publication.
+The public release contains Task 20 code, outputs and validation notes. Its feature rankings are descriptive for the saved split, and teammate interpretation review remains pending. The presentation predates this release and still describes Task 20 as pending.
 
 ## License and source attribution
 

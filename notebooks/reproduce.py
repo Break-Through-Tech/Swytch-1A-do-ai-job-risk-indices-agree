@@ -15,7 +15,7 @@ STEPS = [
     'task12.ipynb', 'task13_consensus_tiers.py', 'task14_agreement_confidence.py',
     'task15.ipynb', 'task16.ipynb', 'task16_divergence_target.py',
     'task17_grouped_onet_features.py', 'task18_modeling_baseline.py',
-    'task19_random_forest.py',
+    'task19_random_forest.py', 'task20_validation.py',
 ]
 
 

@@ -1,6 +1,6 @@
 # Reproducibility verification
 
-December 8, 2026. Release scope is the raw-source pipeline through Task 19. Task 20 preparatory code and outputs remain outside this repository at Eniola's request. Feature importance and seed-validation findings await Staneisha's review and publication. The complete November milestone remains open.
+December 8, 2026: the raw-source pipeline was verified through Task 19. The Task 20 release and its separate verification are recorded below.
 
 ## Inputs and environment
 
@@ -30,4 +30,8 @@ The presentation contains eight editable slides. All slides rendered for visual 
 
 ## Remaining work
 
-Task 20 remains outside the release. Optional Task 21 is deferred. Historical exploration notebooks outside the documented sequence were omitted from the reproduction run. Full milestone completion and feature-level conclusions require Staneisha's reviewed deliverables.
+Optional Task 21 is deferred. Historical exploration notebooks outside the documented sequence were omitted from the reproduction run. Staneisha's review of Task 20 interpretation remains open.
+
+## Task 20 release verification, December 14, 2026
+
+The Task 20 script refits the four Task 19 configurations with unchanged saved hyperparameters on the Task 18 split. It checks three forest/permutation seeds, two label sources and both feature-coverage samples. Each feature receives 20 held-out shuffles per seed. The script asserts the expected row count and finite results. The generated CSVs, chart and [validation note](data/datasets/processed/task20_validation.md) were compared with the prior local preparation. This is a separate Task 20 run on the committed modeling table, not a second raw-source rebuild. The ordered runner now includes Task 20 for future full rebuilds. Its rankings are conditional on the saved split and do not establish causal effects or job-loss predictions.
